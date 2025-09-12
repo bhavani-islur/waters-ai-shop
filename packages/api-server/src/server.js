@@ -13,6 +13,11 @@ const MigrationRunner = require("./utils/migrations");
 const authRoutes = require("./routes/auth");
 const productRoutes = require("./routes/products");
 const  usersRouter=require("./routes/users")
+const authRoutes = require("./routes/auth");
+const productRoutes = require("./routes/products");
+
+app.use("/auth", authRoutes);       
+app.use("/products", productRoutes); 
 
 app.use(cors());
 app.use(helmet());
