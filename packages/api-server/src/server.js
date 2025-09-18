@@ -78,7 +78,7 @@ app.use((err,req,res,next) =>{
     console.log("Database ready");
 
     app.listen(PORT, () => {
-      console.log(`🚀 Server is running on http://localhost:${PORT}`);
+      console.log(`Server is running on http://localhost:${PORT}`);
     });
   } catch (err) {
     console.error("Failed to run migrations:", err);
