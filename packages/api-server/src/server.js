@@ -5,7 +5,7 @@ const PgSession = require("connect-pg-simple")(session);
 const cors = require("cors");
 const helmet = require("helmet");
 const morgan = require("morgan");
-const { pool } = require("./config/database"); // ✅ Make sure pool is imported
+const { pool } = require("./config/database");
 
 // Import routes
 const authRoutes = require("./routes/auth");
