@@ -1,10 +1,8 @@
-const { Pool } = require("pg");
+const {Pool } = require("pg");
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
-  ssl: {
-    rejectUnauthorized: false, // required for Neon
-  },
+  ssl: { rejectUnauthorized: false }, // required for Neon
   max: 20,
   idleTimeoutMillis: 30000,
   connectionTimeoutMillis: 2000,
@@ -18,6 +16,7 @@ pool.on("error", (err) => {
   console.error("Database connection error:", err);
 });
 
+// Health check function
 const checkDatabaseHealth = async () => {
   try {
     const client = await pool.connect();

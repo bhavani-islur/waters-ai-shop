@@ -1,89 +1,114 @@
-// const usersRouter = require("./routes/user");
 require("dotenv").config();
-const express = require('express');
-const app = express();
-const PORT = process.env.PORT || 5000;
-const cors = require('cors');
-const helmet = require('helmet');
-const morgan = require('morgan');
-const { checkDatabaseHealth } = require("./config/database");
-const MigrationRunner = require("./utils/migrations");
+const express = require("express");
+const session = require("express-session");
+const PgSession = require("connect-pg-simple")(session);
+const cors = require("cors");
+const helmet = require("helmet");
+const morgan = require("morgan");
+const { pool } = require("./config/database"); // ✅ Make sure pool is imported
 
 // Import routes
 const authRoutes = require("./routes/auth");
 const productRoutes = require("./routes/products");
-const  usersRouter=require("./routes/users")
-const authRoutes = require("./routes/auth");
-const productRoutes = require("./routes/products");
+const usersRouter = require("./routes/users");
 
-app.use("/auth", authRoutes);       
-app.use("/products", productRoutes); 
+const PORT = process.env.PORT || 5000;
 
+const app = express();
+
+// -----------------
+// Middleware
+// -----------------
+app.use(express.json());
 app.use(cors());
 app.use(helmet());
-app.use(morgan('dev'));
-app.use(express.json());
+app.use(morgan("dev"));
 
-// Health check
-app.get('/health', (req, res) => {
-  res.json({
-    status:'healthy',
-    timestamp:new Date().toISOString(),
-    uptime:process.uptime(),
-    enviroment:process.env.NODE_ENV || 'development'
-  });
-});
+// Session middleware (must be BEFORE routes)
+app.use(
+  session({
+    store: new PgSession({
+      pool: pool,
+      tableName: "session",
+    }),
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: { maxAge: 1000 * 60 * 60 }, // 1 hour
+  })
+);
 
-app.get('/ready', (req, res) => {
-  res.json({
-    status:'ready',
-    timestamp:new Date().toISOString(),
-    uptime:process.uptime(),
-    enviroment:process.env.NODE_ENV || 'development'
-  });
-});
-
-app.get('/api/status',(req,res)=>{
-  res.json({
-    message:'Waters ai shop API is running',
-    version:'1.0.0',
-    phase:3
-  });
-});
-
-// Mount routes
-app.use("/auth", authRoutes);       // -> /auth/register , /auth/login
-app.use("/products", productRoutes); // -> /products , /products/:id
-
-// 404 handler
-
+// -----------------
+// Routes
+// -----------------
+app.use("/auth", authRoutes);
+app.use("/products", productRoutes);
 app.use("/api/users", usersRouter);
 
-app.use((req,res,next) =>{
+// -----------------
+// Health & status endpoints
+// -----------------
+app.get("/health", (req, res) => {
+  res.json({
+    status: "healthy",
+    timestamp: new Date().toISOString(),
+    uptime: process.uptime(),
+    environment: process.env.NODE_ENV || "development",
+  });
+});
+
+app.get("/ready", (req, res) => {
+  res.json({
+    status: "ready",
+    timestamp: new Date().toISOString(),
+    uptime: process.uptime(),
+    environment: process.env.NODE_ENV || "development",
+  });
+});
+
+app.get("/api/status", (req, res) => {
+  res.json({
+    message: "Waters AI Shop API is running",
+    version: "1.0.0",
+    phase: 3,
+  });
+});
+
+// -----------------
+// 404 handler
+// -----------------
+app.use((req, res, next) => {
   res.status(404).json({
-    error:'Endpoint not found',
-    path:req.originalUrl,
-    method:req.method
+    error: "Endpoint not found",
+    path: req.originalUrl,
+    method: req.method,
   });
 });
 
+// -----------------
 // Error handler
-app.use((err,req,res,next) =>{
-  console.error('server error:',err);
+// -----------------
+app.use((err, req, res, next) => {
+  console.error("Server error:", err);
   res.status(500).json({
-    error:'Internal server Error',
-    details:err.message
+    error: "Internal server error",
+    details: err.message,
   });
 });
 
+// -----------------
+// Start server
+// -----------------
 (async () => {
   try {
+    // Run migrations if needed
+    const MigrationRunner = require("./utils/migrations");
     const runner = new MigrationRunner();
-    await runner.runMigrations();   
+    await runner.runMigrations();
     console.log("Database ready");
 
     app.listen(PORT, () => {
-      console.log(`🚀 Server is running on http://localhost:${PORT}`);
+      console.log(`Server is running on http://localhost:${PORT}`);
     });
   } catch (err) {
     console.error("Failed to run migrations:", err);

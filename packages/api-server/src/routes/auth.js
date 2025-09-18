@@ -1,19 +1,20 @@
 const express = require("express");
-const bcrypt = require("bcrypt");
+const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
-const pool = require("../config/database");
+const { pool } = require("../config/database"); 
 
 const router = express.Router();
+
 
 // Register
 router.post("/register", async (req, res) => {
   try {
-    const { name, email, password, role } = req.body;
+    const { username, email, password, role } = req.body; 
     const hashedPassword = await bcrypt.hash(password, 10);
 
     const result = await pool.query(
-      "INSERT INTO users (name, email, password, role) VALUES ($1, $2, $3, $4) RETURNING id, name, email, role",
-      [name, email, hashedPassword, role || "user"]
+      "INSERT INTO users (username, email, password, role) VALUES ($1, $2, $3, $4) RETURNING id, username, email, role", // ✅ updated
+      [username, email, hashedPassword, role || "user"]
     );
 
     res.json(result.rows[0]);
@@ -39,11 +40,27 @@ router.post("/login", async (req, res) => {
       process.env.JWT_SECRET,
       { expiresIn: "1h" }
     );
+      
+    req.session.userId=user.id;
+    req.session.role=user.role;
 
     res.json({ token });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 });
+
+router.post("/logout",(req,res) =>{
+  req.session.destroy(err =>{
+    if(err)
+    {
+       return res.status(500).json({error:"failed "});
+    }
+    else{
+      res.clearCookie("sid");
+      res.json({message:"Logout successful"});
+    }
+  })
+})
 
 module.exports = router;

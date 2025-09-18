@@ -19,6 +19,18 @@ router.post("/", async (req, res) => {
   }
 });
 
+// Get all users (GET /api/users)
+router.get("/", async (req, res) => {
+  try {
+    const result = await pool.query("SELECT id, username, email, role FROM users");
+    res.json(result.rows);
+  } catch (err) {
+    console.error("Error fetching users:", err);
+    res.status(500).json({error: err.message});
+  }
+});
+
+
 // Example: Get user by email (GET /api/users/:email)
 router.get("/:email", async (req, res) => {
   try {
