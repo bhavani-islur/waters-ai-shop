@@ -63,4 +63,20 @@ router.post("/logout",(req,res) =>{
   })
 })
 
+router.get("/verify",async(req,res) =>{
+
+  try{if(!req.session?.userId){
+    return res.status(401).json({message:"Not authenticated"});
+
+  }
+  const result=await pool.query("SELECT id,username,email,role FROM users WHERE id=$1",[req.session.userId]); 
+  const user=result.rows[0];
+  if(!user){
+    return res.status(401).json({message:"Not authenticated"});
+  }
+  res.json({user:{id:user.id,username:user.username,email:user.email,role:user.role}}); }catch(err){
+  res.status(500).json({message:"Internal server error"});
+}
+})
+
 module.exports = router;
