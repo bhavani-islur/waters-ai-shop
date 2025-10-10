@@ -1,18 +1,20 @@
 import axios from 'axios';
 
+// Axios instance
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: '/api',  // '/api' will be proxied to backend
   timeout: 10000,
   withCredentials: true,
 });
 
+// Request interceptor to add JWT token
 api.interceptors.request.use(config => {
   const token = localStorage.getItem('authToken');
   if (token) config.headers.Authorization = `Bearer ${token}`;
   return config;
 });
 
-
+// Response interceptor for 401
 api.interceptors.response.use(
   response => response,
   error => {
@@ -25,33 +27,24 @@ api.interceptors.response.use(
   }
 );
 
-
+// Auth API
 export const authAPI = {
   register: data => api.post('/auth/register', data),
   login: data => api.post('/auth/login', data),
   logout: () => api.post('/auth/logout'),
-  verify: () => api.get('/auth/verify'),
+  verifyToken: () => api.get('/auth/verify'),
 };
 
+// Products API
+// Products API
 export const productsAPI = {
-  getAll: params => api.get('/products', { params }),
+  getAll: (filters = {}) => {
+    return api.get('/products', { params: filters });
+  },
   getById: id => api.get(`/products/${id}`),
-  create: data => api.post('/products', data),      // admin only
-  update: (id, data) => api.put(`/products/${id}`, data), // admin only
-  delete: id => api.delete(`/products/${id}`),     // admin only
-};
-
-
-export const usersAPI = {
-  getAll: () => api.get('/users'),
-  getById: id => api.get(`/users/${id}`),
-};
-
-
-export const generalAPI = {
-  getStatus: () => api.get('/status'),
-  getHealth: () => api.get('/health', { baseURL: '' }),
-  getReady: () => api.get('/ready', { baseURL: '' }),
+  create: data => api.post('/products', data),
+  update: (id, data) => api.put(`/products/${id}`, data),
+  delete: id => api.delete(`/products/${id}`),
 };
 
 export default api;

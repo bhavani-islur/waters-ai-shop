@@ -185,6 +185,7 @@ try {
 
 const response = await authAPI.register(userData);
 
+console.log('Register response:', response.data);
 
 if (response.data.success) {
 

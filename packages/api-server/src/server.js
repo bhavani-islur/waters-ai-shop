@@ -42,8 +42,8 @@ app.use(
 // -----------------
 // Routes
 // -----------------
-app.use("/auth", authRoutes);
-app.use("/products", productRoutes);
+app.use("/api/auth", authRoutes);
+app.use("/api/products", productRoutes);
 app.use("/api/users", usersRouter);
 
 // -----------------

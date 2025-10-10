@@ -1,5 +1,6 @@
 const express = require("express");
-const User = require("../models/user"); // <-- your model
+const User = require("../models/user"); 
+const { pool } = require("../config/database");
 
 const router = express.Router();
 

@@ -13,11 +13,23 @@ router.post("/register", async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, 10);
 
     const result = await pool.query(
-      "INSERT INTO users (username, email, password, role) VALUES ($1, $2, $3, $4) RETURNING id, username, email, role", // ✅ updated
+      "INSERT INTO users (username, email, password, role) VALUES ($1, $2, $3, $4) RETURNING id, username, email, role",
       [username, email, hashedPassword, role || "user"]
     );
 
-    res.json(result.rows[0]);
+    const user = result.rows[0];
+
+    const token = jwt.sign(
+      { id: user.id, email: user.email, role: user.role },
+      process.env.JWT_SECRET,
+      { expiresIn: "1h" }
+    );
+
+    req.session.userId = user.id;
+    req.session.role = user.role;
+
+
+    res.json({ success: true, user, token });
   } catch (err) {
     res.status(400).json({ error: err.message });
   }
@@ -41,10 +53,10 @@ router.post("/login", async (req, res) => {
       { expiresIn: "1h" }
     );
       
-    req.session.userId=user.id;
-    req.session.role=user.role;
+    req.session.userId = user.id;
+    req.session.role = user.role;
 
-    res.json({ token });
+    res.json({ success: true, user: { id: user.id, username: user.username, email: user.email, role: user.role }, token });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }

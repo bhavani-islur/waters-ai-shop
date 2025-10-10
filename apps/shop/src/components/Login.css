@@ -115,7 +115,7 @@ font-size: 16px;
 transition: all 0.2s ease;
 
 background: white;
-
+width:100%;
 }
 
 
@@ -335,22 +335,20 @@ font-size: 14px;
 
 
 .switch-btn {
-
-background: none;
-
-border: none;
-
-color: #667eea;
-
-cursor: pointer;
-
-font-size: 14px;
-
-font-weight: 600;
-
-text-decoration: underline;
-
+  display: inline-block;   /* keep it inside the container */
+  width: 100%;             /* make it take full width */
+  padding: 12px;
+  border: 2px solid #667eea;
+  border-radius: 8px;
+  background: white;
+  color: #667eea;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;   /* remove underline */
+  transition: all 0.2s ease;
 }
+
 
 
 .switch-btn:hover:not(:disabled) {
