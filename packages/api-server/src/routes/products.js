@@ -8,10 +8,11 @@ const router = express.Router();
 
 router.post("/", authenticateToken, authorizeRoles("admin"), async (req, res) => {
   try {
-    const { name, description, price, category } = req.body; // include category
+    const { name, description, price, category, stock_quantity } = req.body; 
+    // Note: image_url is not in the database schema yet, so we rely on frontend fallback
     const result = await pool.query(
-      "INSERT INTO products (name, description, price, category) VALUES ($1, $2, $3, $4) RETURNING *",
-      [name, description, price, category] // pass category to the query
+      "INSERT INTO products (name, description, price, category, stock_quantity) VALUES ($1, $2, $3, $4, $5) RETURNING *",
+      [name, description, price, category, stock_quantity]
     );
     res.status(201).json(result.rows[0]);
   } catch (err) {

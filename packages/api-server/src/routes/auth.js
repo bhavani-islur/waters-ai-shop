@@ -7,11 +7,21 @@ const router = express.Router();
 
 
 // Register
+// Register
 router.post("/register", async (req, res) => {
   try {
-    const { username, email, password, role } = req.body; 
+    const { username, email, password, role } = req.body;
+
+    // ✅ Step 1: Validate password strength
+    const passwordValidation = validatePassword(password);
+    if (passwordValidation) {
+      return res.status(400).json({ error: passwordValidation });
+    }
+
+    // ✅ Step 2: Hash password
     const hashedPassword = await bcrypt.hash(password, 10);
 
+    // ✅ Step 3: Store user in DB
     const result = await pool.query(
       "INSERT INTO users (username, email, password, role) VALUES ($1, $2, $3, $4) RETURNING id, username, email, role",
       [username, email, hashedPassword, role || "user"]
@@ -19,6 +29,7 @@ router.post("/register", async (req, res) => {
 
     const user = result.rows[0];
 
+    // ✅ Step 4: Generate JWT
     const token = jwt.sign(
       { id: user.id, email: user.email, role: user.role },
       process.env.JWT_SECRET,
@@ -28,12 +39,34 @@ router.post("/register", async (req, res) => {
     req.session.userId = user.id;
     req.session.role = user.role;
 
-
     res.json({ success: true, user, token });
   } catch (err) {
     res.status(400).json({ error: err.message });
   }
 });
+
+// ✅ Password validation function
+function validatePassword(password) {
+   password = (password || "").trim();
+  const minLength = /.{8,}/;
+  const upperCase = /[A-Z]/;
+  const lowerCase = /[a-z]/;
+  const number = /[0-9]/;
+  const specialChar = /[!@#$%^&*]/;
+
+  if (!minLength.test(password))
+    return "Password must be at least 8 characters long.";
+  if (!upperCase.test(password))
+    return "Password must include at least one uppercase letter.";
+  if (!lowerCase.test(password))
+    return "Password must include at least one lowercase letter.";
+  if (!number.test(password))
+    return "Password must include at least one number.";
+  if (!specialChar.test(password))
+    return "Password must include at least one special character (!@#$%^&*).";
+
+  return ""; // ✅ valid password
+}
 
 // Login
 router.post("/login", async (req, res) => {

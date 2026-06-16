@@ -1,0 +1,38 @@
+.checkout-form {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.error-message {
+  color: #e53e3e;
+  background: #fff5f5;
+  padding: 12px;
+  border-radius: 6px;
+  margin: 15px 0;
+  border: 1px solid #fc8181;
+  font-size: 14px;
+}
+
+.pay-button {
+  width: 100%;
+  padding: 14px;
+  background: #4a5568;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: background 0.2s;
+}
+
+.pay-button:hover:not(:disabled) {
+  background: #2d3748;
+}
+
+.pay-button:disabled {
+  background: #cbd5e0;
+  cursor: not-allowed;
+}

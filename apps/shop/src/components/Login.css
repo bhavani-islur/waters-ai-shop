@@ -12,6 +12,57 @@ padding: 20px;
 
 }
 
+.password-error-message {
+  color: #ff4d4d;
+  font-size: 0.85rem;
+  margin-top: 6px;
+  background: #ffe6e6;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #ffcccc;
+}
+
+/* Password Requirements */
+.password-requirements {
+  margin-top: 12px;
+  padding: 12px;
+  background: #f7fafc;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.password-requirement {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.requirement-icon {
+  font-size: 16px;
+  font-weight: bold;
+  width: 20px;
+  text-align: center;
+}
+
+.password-requirement.met .requirement-icon {
+  color: #48bb78;
+}
+
+.password-requirement.unmet .requirement-icon {
+  color: #cbd5e0;
+}
+
+.password-requirement.met .requirement-text {
+  color: #2d3748;
+}
+
+.password-requirement.unmet .requirement-text {
+  color: #a0aec0;
+}
+
 
 .login-card {
 

@@ -1,0 +1,99 @@
+.notification {
+
+position: fixed;
+
+top: 20px;
+
+right: 20px;
+
+padding: 15px 20px;
+
+border-radius: 8px;
+
+color: white;
+
+font-weight: 600;
+
+z-index: 1100;
+
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+animation: slideIn 0.3s ease-out;
+
+max-width: 400px;
+
+word-wrap: break-word;
+
+}
+
+
+.notification.success {
+
+background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+
+}
+
+
+.notification.error {
+
+background: linear-gradient(135deg, #e53e3e 0%, #c53030 100%);
+
+}
+
+
+.notification.info {
+
+background: linear-gradient(135deg, #3182ce 0%, #2c5282 100%);
+
+}
+
+
+.notification.warning {
+
+background: linear-gradient(135deg, #d69e2e 0%, #b7791f 100%);
+
+}
+
+
+.notification-message {
+
+display: block;
+
+}
+
+
+@keyframes slideIn {
+
+from {
+
+transform: translateX(100%);
+
+opacity: 0;
+
+}
+
+
+to {
+
+transform: translateX(0);
+
+opacity: 1;
+
+}
+
+}
+@media (max-width: 768px) {
+
+.notification {
+
+top: 10px;
+
+right: 10px;
+
+left: 10px;
+
+max-width: none;
+
+}
+
+}

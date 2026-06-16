@@ -36,7 +36,6 @@ export const authAPI = {
 };
 
 // Products API
-// Products API
 export const productsAPI = {
   getAll: (filters = {}) => {
     return api.get('/products', { params: filters });
@@ -45,6 +44,25 @@ export const productsAPI = {
   create: data => api.post('/products', data),
   update: (id, data) => api.put(`/products/${id}`, data),
   delete: id => api.delete(`/products/${id}`),
+};
+
+// Payment API
+export const paymentAPI = {
+  createPaymentIntent: (orderId, amount) => 
+    api.post('/payments/create-intent', { orderId, amount }),
+  confirmPayment: (paymentIntentId) => 
+    api.post('/payments/confirm', { paymentIntentId }),
+  getPaymentStatus: (orderId) => 
+    api.get(`/payments/order/${orderId}`),
+};
+
+// Orders API
+export const ordersAPI = {
+  create: (data) => api.post('/orders', data),
+  getAll: () => api.get('/orders'),
+  getById: (id) => api.get(`/orders/${id}`),
+  updateStatus: (id, status) => api.patch(`/orders/${id}/status`, { status }),
+  getTracking: (id) => api.get(`/orders/${id}/tracking`),
 };
 
 export default api;

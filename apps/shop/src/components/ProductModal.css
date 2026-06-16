@@ -1,0 +1,276 @@
+
+
+/* ================================
+   🪟 Product Modal (Overlay + Card)
+=================================== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  animation: fadeIn 0.3s ease;
+}
+
+.product-modal {
+  background: #ffffff;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 850px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  position: relative;
+  animation: slideUp 0.3s ease;
+  padding: 24px;
+}
+
+/* ✖ Close Button */
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: transparent;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: #4a5568;
+  transition: color 0.2s ease;
+}
+
+.modal-close:hover {
+  color: #2d3748;
+}
+
+/* ================================
+   📦 Modal Content Layout
+=================================== */
+.modal-content {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.modal-image {
+  flex: 1 1 350px;
+  position: relative;
+}
+
+.modal-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* 🔴 Out of Stock Badge */
+.out-of-stock-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #e53e3e;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ================================
+   📝 Product Details
+=================================== */
+.modal-details {
+  flex: 1 1 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.product-category {
+  font-size: 13px;
+  color: #718096;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+}
+
+.product-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #2d3748;
+  margin: 0;
+}
+
+.product-price {
+  font-size: 22px;
+  font-weight: 600;
+  color: #4c51bf;
+}
+
+.product-stock {
+  font-size: 14px;
+}
+
+.in-stock {
+  color: #38a169;
+  font-weight: 500;
+}
+
+.out-of-stock {
+  color: #e53e3e;
+  font-weight: 500;
+}
+
+.product-description {
+  margin-top: 8px;
+}
+
+.product-description h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: #2d3748;
+}
+
+.product-description p {
+  color: #4a5568;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ================================
+   ✨ Product Features
+=================================== */
+.product-features {
+  margin-top: 8px;
+}
+
+.product-features h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #2d3748;
+}
+
+.product-features ul {
+  list-style: disc inside;
+  color: #4a5568;
+  font-size: 15px;
+  margin: 0;
+  padding: 0;
+}
+
+.product-features li {
+  margin-bottom: 4px;
+}
+
+/* ================================
+   🛒 Add to Cart Section
+=================================== */
+.add-to-cart-section {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.quantity-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quantity-selector label {
+  font-weight: 500;
+  font-size: 14px;
+  color: #2d3748;
+}
+
+.quantity-selector select {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.quantity-selector select:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+/* Add to Cart Button */
+.add-to-cart-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.add-to-cart-btn:hover {
+  background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+  transform: translateY(-1px);
+}
+
+.add-to-cart-btn:disabled {
+  background: #cbd5e0;
+  cursor: not-allowed;
+}
+
+/* ================================
+   📱 Responsive Design
+=================================== */
+@media (max-width: 768px) {
+  .product-modal {
+    padding: 18px;
+  }
+
+  .modal-content {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .product-title {
+    font-size: 22px;
+  }
+
+  .product-price {
+    font-size: 18px;
+  }
+}
+
+/* ================================
+   🎞 Animations
+=================================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0.95;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
